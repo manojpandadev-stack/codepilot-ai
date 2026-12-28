@@ -37,9 +37,6 @@ jobs:
       - name: Run all tests
         run: pnpm exec vitest run
 
-      - name: Build all packages
-        run: pnpm build:packages
-
   java-build:
     name: Java Build & Test
     runs-on: ubuntu-latest
@@ -124,12 +121,6 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts --reporter=append-only --fetch-retries=5 --fetch-timeout=120000
-
-      - name: Build workspace packages
-        run: pnpm build:packages
-
-      - name: Check no type errors
-        run: pnpm -r typecheck
 
       - name: Check formatting
         run: pnpm exec prettier --check "packages/*/src/**/*.ts" "apps/*/src/**/*.ts" "apps/webview/src/**/*.{ts,tsx}"

@@ -47,9 +47,9 @@ CodePilot AI is a production-grade agentic software engineering platform built a
 │                   Model Gateway Layer                            │
 │  ┌────────────────────────┴──────────────────────────────────┐  │
 │  │        Native LLM registry (CodePilot providers)          │  │
-│  │  ┌────────┐ ┌────────┐ ┌──────────┐ ┌────────┐           │  │
-│  │  │ Ollama │ │ OpenAI │ │Anthropic │ │ Google │ ...        │  │
-│  │  └────────┘ └────────┘ └──────────┘ └────────┘           │  │
+│  │  ┌────────┐ ┌────────┐ ┌───────────────┐                  │  │
+│  │  │ Ollama │ │ OpenAI │ │ Google Gemini │                  │  │
+│  │  └────────┘ └────────┘ └───────────────┘                  │  │
 │  └───────────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────────┘
                             │
@@ -75,7 +75,7 @@ own agent loop natively in TypeScript:
 
 - **CodePilotRuntime**: Session lifecycle, persistence, checkpoints, MCP, skills, teams
 - **Native agent engine**: Core agent loop with tools, M4 dispatcher gate, streaming events
-- **Native LLM registry**: Multi-provider model routing (Ollama, OpenAI, Anthropic, etc.)
+- **Native LLM registry**: Multi-provider model routing (Ollama, Google Gemini, OpenAI)
 - **Built-in tools**: read_files, inspect_symbols, search_codebase, editor, apply_patch, bash, run_commands, web tools
 
 CodePilot adds value on top via:
